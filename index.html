@@ -1,0 +1,2915 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>My Favourite Wild Animal — Autoevaluación Gamificada de Inglés</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --secondary-container: #ece2f8;
+      --tertiary: #0096cc;
+      --tertiary-container: #dff5fc;
+      --error: #c53030;
+      --on-error: #ffffff;
+      --error-container: #fde8e8;
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Semantic */
+      --positive: #15803d;
+      --positive-container: #dcfce7;
+      --warning: #b45309;
+      --warning-container: #fef3c7;
+      --focus: var(--primary);
+
+      /* Swatch & illustration tokens */
+      --swatch-red: #dc2626;
+      --swatch-yellow: #facc15;
+      --swatch-orange: #f97316;
+      --swatch-blue: #2563eb;
+      --swatch-green: #16a34a;
+      --swatch-brown: #854d0e;
+      --swatch-grey: #6b7280;
+      --swatch-black: #1f2937;
+      --swatch-white: #ffffff;
+      --animal-amber: #f59e0b;
+      --animal-leaf: #22c55e;
+      --animal-water: #0ea5e9;
+      --animal-sand: #fde68a;
+
+      /* Fonts */
+      --font-headline: 'DM Sans', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --font-label: 'DM Sans', sans-serif;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.05rem);
+      --label-size: 0.75rem;
+
+      /* Shape */
+      --rounded: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Style effects */
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+      --shadow-grape-deep: 0 10px 28px rgb(124 82 170 / 0.32);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+      --shadow-positive: 0 4px 16px rgb(21 128 61 / 0.2);
+      --shadow-error: 0 4px 16px rgb(197 48 48 / 0.2);
+      --focus-ring: 0 0 0 3px rgb(194 32 127 / 0.35);
+
+      /* Motion */
+      --pop-scale: scale(1.03);
+      --press-scale: scale(0.97);
+      --lift: translateY(-4px);
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography helpers */
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      letter-spacing: -0.03em;
+      line-height: 1.06;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .display em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .lede {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: var(--space-sm) 0 0 0;
+    }
+
+    /* Cards & Hero */
+    .hero-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+    }
+    .card-sky { box-shadow: var(--shadow-sky); }
+    .card-grape { box-shadow: var(--shadow-grape); }
+
+    /* Audio & Preferences Toolbar */
+    .audio-toolbar {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .segmented {
+      display: inline-flex;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs);
+      gap: var(--space-xs);
+    }
+    .seg-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: 0.875rem;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-in-out),
+                  color var(--dur-short) var(--ease-in-out),
+                  transform var(--dur-short) var(--ease-bounce);
+    }
+    .seg-btn:hover { transform: var(--pop-scale); }
+    .seg-btn:active { transform: var(--press-scale); }
+    .seg-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    /* Buttons & Badges */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      border: none;
+      border-radius: var(--rounded-full);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      font-weight: 700;
+      font-size: var(--body-size);
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-in-out);
+    }
+    .btn:hover:not(:disabled) { transform: var(--pop-scale); }
+    .btn:active:not(:disabled) { transform: var(--press-scale); }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover:not(:disabled) { box-shadow: var(--shadow-pink-deep); }
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-secondary:hover:not(:disabled) { box-shadow: var(--shadow-grape-deep); }
+    .btn-soft {
+      background: var(--surface-container);
+      color: var(--primary);
+    }
+    .btn-soft:hover:not(:disabled) { background: var(--surface-container-high); }
+    .btn-quiet {
+      background: transparent;
+      color: var(--primary);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .btn-quiet:hover:not(:disabled) { background: var(--surface-container); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .badge-grape {
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+    .badge-positive {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .badge-locked {
+      background: var(--surface-container-high);
+      color: var(--on-surface-variant);
+    }
+
+    /* Stats & Progress Strip */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.8fr) repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      align-items: stretch;
+    }
+    .stat-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--shadow-sky);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .stat-card:nth-child(3n+1) { box-shadow: var(--shadow-pink); }
+    .stat-card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+    .stat-value {
+      font-weight: 900;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .stat-value-pink { color: var(--primary); }
+    .stat-caption {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Lollipop Progress Track */
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      padding: 2px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .progress-fill-pink { background: var(--primary); }
+
+    /* Unlockable Stages Grid */
+    .stages-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .section-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+    .stages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .stage-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-pink);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      border: none;
+      text-align: left;
+      cursor: pointer;
+      position: relative;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  opacity var(--dur-short) var(--ease-out);
+    }
+    .stage-card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .stage-card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+    .stage-card:hover:not(:disabled) {
+      transform: var(--lift);
+      box-shadow: var(--shadow-pink-deep);
+    }
+    .stage-card.is-active {
+      outline: 3px solid var(--primary);
+      outline-offset: 2px;
+    }
+    .stage-card.is-locked {
+      background: var(--surface-container);
+      box-shadow: none;
+      opacity: 0.78;
+      cursor: not-allowed;
+    }
+    .stage-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .stage-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 900;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+    .stage-card.is-locked .stage-num {
+      background: var(--outline);
+      color: var(--on-primary);
+    }
+    .stage-card.is-completed .stage-num {
+      background: var(--positive);
+    }
+    .stage-title {
+      font-weight: 800;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+      margin: 0;
+      line-height: 1.25;
+    }
+    .stage-sub {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .stars-row {
+      display: inline-flex;
+      gap: 3px;
+      align-items: center;
+      color: var(--data-4);
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+    .stars-row .star-empty { color: var(--outline-variant); }
+
+    /* Active Quiz Card */
+    .quiz-workspace {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .quiz-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .quiz-progress-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-width: 220px;
+      flex: 1;
+      max-width: 380px;
+    }
+    .quiz-stage-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .prompt-panel {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .visual-stage {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 170px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      box-shadow: var(--shadow-sky);
+    }
+    .question-text {
+      font-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.35rem);
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .english-callout {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-weight: 700;
+      color: var(--secondary);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      box-shadow: var(--shadow-grape);
+    }
+    .english-phrase {
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+    }
+
+    /* Options A, B, C, D */
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-md);
+    }
+    .option-row {
+      display: flex;
+      align-items: stretch;
+      gap: var(--space-sm);
+    }
+    .option-btn {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded-full);
+      padding: var(--space-sm) var(--space-lg) var(--space-sm) var(--space-sm);
+      min-height: 56px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: var(--body-size);
+      box-shadow: var(--shadow-pink);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-in-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      transform: var(--pop-scale);
+      background: var(--surface-container);
+      box-shadow: var(--shadow-pink-deep);
+    }
+    .option-btn:active:not(:disabled) { transform: var(--press-scale); }
+    .option-btn:disabled { cursor: default; }
+    .option-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: var(--rounded-full);
+      background: var(--secondary);
+      color: var(--on-secondary);
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .option-btn.is-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      box-shadow: var(--shadow-positive);
+    }
+    .option-btn.is-correct .option-letter {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+    .option-btn.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      box-shadow: var(--shadow-error);
+    }
+    .option-btn.is-wrong .option-letter {
+      background: var(--error);
+      color: var(--on-error);
+    }
+    .option-btn.is-dimmed {
+      opacity: 0.6;
+      box-shadow: none;
+    }
+    .option-audio-btn {
+      width: 52px;
+      min-height: 52px;
+      border-radius: var(--rounded-full);
+      border: none;
+      background: var(--surface-container);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sky);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-in-out);
+    }
+    .option-audio-btn:hover {
+      transform: var(--pop-scale);
+      background: var(--tertiary-container);
+    }
+
+    /* Didactic Feedback Banner */
+    .feedback-box {
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      animation: popIn var(--dur-long) var(--ease-bounce);
+    }
+    .feedback-box.is-correct {
+      background: var(--positive-container);
+      box-shadow: var(--shadow-positive);
+    }
+    .feedback-box.is-wrong {
+      background: var(--error-container);
+      box-shadow: var(--shadow-error);
+    }
+    .feedback-title {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-weight: 900;
+      font-size: 1.125rem;
+      margin: 0;
+    }
+    .feedback-box.is-correct .feedback-title { color: var(--positive); }
+    .feedback-box.is-wrong .feedback-title { color: var(--error); }
+    .feedback-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    /* Stage Summary */
+    .summary-card {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      animation: popIn var(--dur-long) var(--ease-bounce);
+    }
+    .summary-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .summary-score-pill {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-full);
+      padding: var(--space-md) var(--space-xl);
+      box-shadow: var(--shadow-pink);
+      text-align: center;
+    }
+    .review-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .review-item {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      box-shadow: var(--shadow-sky);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Vocabulary Soundboard & Worksheet Builder */
+    .vocab-section {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+    .chip {
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      min-height: 44px;
+      font-weight: 700;
+      font-size: 0.875rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-in-out);
+    }
+    .chip:hover { transform: var(--pop-scale); }
+    .chip[aria-pressed="true"] {
+      background: var(--secondary);
+      border-color: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(155px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .vocab-chip {
+      background: var(--surface-container);
+      border: none;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 58px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+      box-shadow: var(--shadow-sky);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-in-out);
+    }
+    .vocab-chip:hover {
+      transform: var(--pop-scale);
+      background: var(--surface-container-low);
+    }
+    .vocab-chip.is-speaking {
+      outline: 3px solid var(--primary);
+      background: var(--surface-container-low);
+    }
+    .vocab-en {
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .vocab-es {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    .swatch-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    /* Interactive Worksheet Card Builder */
+    .builder-form {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-full { grid-column: 1 / -1; }
+    .field label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .field select {
+      background: var(--surface-container);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded-full);
+      padding: var(--space-sm) var(--space-xl) var(--space-sm) var(--space-md);
+      min-height: 44px;
+      font-weight: 600;
+      color: var(--on-surface);
+      cursor: pointer;
+    }
+    .field select:focus {
+      border-color: var(--primary);
+    }
+    .builder-output {
+      margin-top: var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .builder-en {
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .builder-es {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .footer-note {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-md) 0 var(--space-xl) 0;
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+    .speech-status {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      min-height: 1.2em;
+    }
+
+    .hidden { display: none !important; }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @media (max-width: 900px) {
+      .hero-panel { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .quiz-stage-split { grid-template-columns: 1fr; }
+      .vocab-section { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-md); }
+      .hero-panel, .quiz-workspace { padding: var(--space-lg); }
+      .stats-grid { grid-template-columns: 1fr; }
+      .audio-toolbar { grid-template-columns: 1fr; }
+      .builder-form { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Hero & Voice Configuration -->
+    <header class="hero-panel">
+      <div>
+        <p class="kicker">Educación Primaria · Inglés Interactivo</p>
+        <h1 class="display">My Favourite Wild <em>Animal</em></h1>
+        <p class="lede">
+          Completa las 5 etapas desbloqueables para dominar los colores, tamaños, características, hábitats, partes del cuerpo y estructuras en inglés con pronunciación de voz real.
+        </p>
+      </div>
+
+      <section class="audio-toolbar" aria-label="Configuración de voz y sonido">
+        <div class="control-group">
+          <span class="control-label">Acento inglés</span>
+          <div class="segmented" role="group" aria-label="Seleccionar acento en inglés">
+            <button type="button" class="seg-btn" id="accent-uk" aria-pressed="true" onclick="setAccent('en-GB')">UK</button>
+            <button type="button" class="seg-btn" id="accent-us" aria-pressed="false" onclick="setAccent('en-US')">US</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <span class="control-label">Velocidad de voz</span>
+          <div class="segmented" role="group" aria-label="Seleccionar velocidad de pronunciación">
+            <button type="button" class="seg-btn" id="rate-normal" aria-pressed="true" onclick="setSpeechRate(0.95)">Normal</button>
+            <button type="button" class="seg-btn" id="rate-slow" aria-pressed="false" onclick="setSpeechRate(0.72)">Despacio</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <span class="control-label">Lectura automática</span>
+          <div class="segmented" role="group" aria-label="Activar o desactivar lectura automática">
+            <button type="button" class="seg-btn" id="auto-on" aria-pressed="true" onclick="setAutoSpeak(true)">Sí</button>
+            <button type="button" class="seg-btn" id="auto-off" aria-pressed="false" onclick="setAutoSpeak(false)">No</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <span class="control-label">Efectos sonoros</span>
+          <div class="segmented" role="group" aria-label="Activar o desactivar efectos de sonido">
+            <button type="button" class="seg-btn" id="sfx-on" aria-pressed="true" onclick="setSfx(true)">Sí</button>
+            <button type="button" class="seg-btn" id="sfx-off" aria-pressed="false" onclick="setSfx(false)">No</button>
+          </div>
+        </div>
+      </section>
+    </header>
+
+    <!-- Global Progress & Gamification Metrics -->
+    <section class="stats-grid" aria-label="Progreso del estudiante">
+      <div class="stat-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);">
+          <span class="control-label">Progreso de aventura</span>
+          <span class="badge" id="global-progress-badge">0 / 5 etapas</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="global-progress-bar">
+          <div class="progress-fill" id="global-progress-fill" style="width: 0%;"></div>
+        </div>
+        <span class="stat-caption" id="global-progress-caption">Consigue al menos 6 aciertos de 8 en cada etapa para desbloquear la siguiente.</span>
+      </div>
+
+      <div class="stat-card">
+        <span class="control-label">Estrellas ganadas</span>
+        <div class="stat-value stat-value-pink" id="stat-stars">0 / 15</div>
+        <span class="stat-caption">1★ (6/8) · 2★ (7/8) · 3★ (8/8)</span>
+      </div>
+
+      <div class="stat-card">
+        <span class="control-label">Racha actual</span>
+        <div class="stat-value" id="stat-streak">0</div>
+        <span class="stat-caption" id="stat-best-streak">Mejor racha: 0</span>
+      </div>
+
+      <div class="stat-card">
+        <span class="control-label">Puntos XP</span>
+        <div class="stat-value stat-value-pink" id="stat-xp">0 XP</div>
+        <div>
+          <button type="button" class="btn btn-quiet" id="reset-progress-btn" onclick="handleResetProgress(this)" style="padding-left:0;min-height:44px;">
+            Reiniciar progreso
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Unlockable Stages Map -->
+    <section class="stages-section" aria-label="Etapas desbloqueables">
+      <div class="section-header-row">
+        <div>
+          <p class="kicker">Ruta de aprendizaje</p>
+          <h2 class="section-title">Elige tu etapa desbloqueada</h2>
+        </div>
+        <span class="speech-status" id="voice-status-text" aria-live="polite"></span>
+      </div>
+      <div class="stages-grid" id="stages-grid"></div>
+    </section>
+
+    <!-- Active Quiz Workspace -->
+    <section class="quiz-workspace" id="quiz-workspace" aria-label="Zona de preguntas interactivas">
+      <div class="quiz-header">
+        <div>
+          <span class="badge badge-grape" id="active-stage-badge">Etapa 1</span>
+          <h2 class="section-title" id="active-stage-title" style="margin-top: var(--space-xs);">Colores y Tamaños</h2>
+        </div>
+        <div class="quiz-progress-wrap">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="control-label" id="question-counter-label">Pregunta 1 de 8</span>
+            <span class="control-label" id="stage-score-live">Aciertos: 0</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill progress-fill-pink" id="stage-progress-fill" style="width: 12.5%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="quiz-question-view" class="quiz-stage-split">
+        <div class="prompt-panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);">
+            <span class="badge" id="question-category-badge">Vocabulario</span>
+            <button type="button" class="btn btn-soft" id="speak-question-btn" onclick="speakCurrentPrompt()">
+              <i data-lucide="volume-2" aria-hidden="true"></i>
+              <span>Escuchar en inglés</span>
+            </button>
+          </div>
+
+          <div class="visual-stage" id="question-visual-stage" aria-hidden="true"></div>
+
+          <p class="question-text" id="question-prompt-es"></p>
+
+          <div class="english-callout hidden" id="english-callout">
+            <span class="english-phrase" id="question-english-snippet"></span>
+            <button type="button" class="btn btn-quiet" onclick="speakCurrentPrompt()" aria-label="Repetir frase en inglés">
+              <i data-lucide="volume-2" aria-hidden="true"></i>
+              <span>Repetir</span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div class="options-grid" id="options-container" role="radiogroup" aria-label="Opciones de respuesta"></div>
+
+          <div class="feedback-box hidden" id="feedback-box" aria-live="polite" style="margin-top: var(--space-lg);">
+            <h3 class="feedback-title" id="feedback-title"></h3>
+            <p id="feedback-body" style="margin:0;"></p>
+            <div class="feedback-actions">
+              <button type="button" class="btn btn-secondary" id="feedback-speak-btn" onclick="speakModelSentence()">
+                <i data-lucide="volume-2" aria-hidden="true"></i>
+                <span>Escuchar frase modelo</span>
+              </button>
+              <button type="button" class="btn btn-primary" id="next-question-btn" onclick="goToNextQuestion()">
+                <span>Siguiente pregunta</span>
+                <i data-lucide="arrow-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stage Summary View -->
+      <div id="quiz-summary-view" class="summary-card hidden"></div>
+    </section>
+
+    <!-- Interactive Sound Dictionary & Worksheet Builder -->
+    <section class="vocab-section" aria-label="Diccionario sonoro y creador de ficha">
+      <div class="card card-sky">
+        <p class="kicker">Diccionario sonoro interactivo</p>
+        <h2 class="section-title">Pulsa cualquier palabra para escucharla</h2>
+        <div class="filter-pills" id="vocab-filters" role="group" aria-label="Filtrar vocabulario por categoría">
+          <button type="button" class="chip" aria-pressed="true" onclick="filterVocab('all', this)">Todo</button>
+          <button type="button" class="chip" aria-pressed="false" onclick="filterVocab('colors', this)">Colores</button>
+          <button type="button" class="chip" aria-pressed="false" onclick="filterVocab('sizes', this)">Tamaños</button>
+          <button type="button" class="chip" aria-pressed="false" onclick="filterVocab('traits', this)">Características</button>
+          <button type="button" class="chip" aria-pressed="false" onclick="filterVocab('habitats', this)">Hábitats</button>
+          <button type="button" class="chip" aria-pressed="false" onclick="filterVocab('body', this)">Partes del cuerpo</button>
+          <button type="button" class="chip" aria-pressed="false" onclick="filterVocab('grammar', this)">Estructuras</button>
+        </div>
+        <div class="vocab-grid" id="vocab-grid"></div>
+      </div>
+
+      <div class="card card-grape">
+        <p class="kicker">Laboratorio de escritura y voz</p>
+        <h2 class="section-title">Crea tu ficha: My Favourite Wild Animal</h2>
+        <p class="stat-caption" style="margin: var(--space-xs) 0 0 0;">
+          Combina el vocabulario de la ficha para construir y escuchar tu propia descripción en inglés.
+        </p>
+
+        <div class="builder-form">
+          <div class="field">
+            <label for="build-animal">Animal salvaje</label>
+            <select id="build-animal" onchange="updateAnimalBuilder()">
+              <option value="lion">Lion (León)</option>
+              <option value="elephant">Elephant (Elefante)</option>
+              <option value="parrot">Parrot (Loro)</option>
+              <option value="shark">Shark (Tiburón)</option>
+              <option value="giraffe">Giraffe (Jirafa)</option>
+              <option value="monkey">Monkey (Mono)</option>
+              <option value="crocodile">Crocodile (Cocodrilo)</option>
+              <option value="turtle">Turtle (Tortuga)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="build-color">Color principal</label>
+            <select id="build-color" onchange="updateAnimalBuilder()">
+              <option value="orange">orange (naranja)</option>
+              <option value="yellow">yellow (amarillo)</option>
+              <option value="red">red (rojo)</option>
+              <option value="blue">blue (azul)</option>
+              <option value="green">green (verde)</option>
+              <option value="brown">brown (marrón)</option>
+              <option value="grey">grey (gris)</option>
+              <option value="black and white">black and white (negro y blanco)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="build-size">Tamaño</label>
+            <select id="build-size" onchange="updateAnimalBuilder()">
+              <option value="big">big (grande)</option>
+              <option value="medium">medium (mediano)</option>
+              <option value="small">small (pequeño)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="build-trait">Característica</label>
+            <select id="build-trait" onchange="updateAnimalBuilder()">
+              <option value="fast">fast (rápido)</option>
+              <option value="slow">slow (lento)</option>
+              <option value="tall">tall (alto)</option>
+              <option value="short">short (bajo / corto)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="build-habitat">Hábitat / Lugar</label>
+            <select id="build-habitat" onchange="updateAnimalBuilder()">
+              <option value="the jungle">jungle (selva)</option>
+              <option value="the forest">forest (bosque)</option>
+              <option value="the ocean">ocean (océano)</option>
+              <option value="a zoo">zoo (zoológico)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="build-body">Parte del cuerpo (has got)</label>
+            <select id="build-body" onchange="updateAnimalBuilder()">
+              <option value="a long tail and sharp claws">tail &amp; claws (cola y garras)</option>
+              <option value="a big head and big ears">head &amp; ears (cabeza y orejas)</option>
+              <option value="wings and colourful feathers">wings &amp; feathers (alas y plumas)</option>
+              <option value="green scales and small eyes">scales &amp; eyes (escamas y ojos)</option>
+              <option value="long arms, legs, hands and feet">arms, legs, hands &amp; feet</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="build-can">Puede (It can...)</label>
+            <select id="build-can" onchange="updateAnimalBuilder()">
+              <option value="run">run (correr)</option>
+              <option value="swim">swim (nadar)</option>
+              <option value="fly">fly (volar)</option>
+              <option value="climb">climb (trepar)</option>
+              <option value="jump">jump (saltar)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="build-cant">No puede (It can't...)</label>
+            <select id="build-cant" onchange="updateAnimalBuilder()">
+              <option value="fly">fly (volar)</option>
+              <option value="swim">swim (nadar)</option>
+              <option value="climb">climb (trepar)</option>
+              <option value="run fast">run fast (correr rápido)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="builder-output">
+          <p class="builder-en" id="builder-en-text"></p>
+          <p class="builder-es" id="builder-es-text"></p>
+          <div>
+            <button type="button" class="btn btn-primary" onclick="speakBuilderCard()">
+              <i data-lucide="volume-2" aria-hidden="true"></i>
+              <span>Escuchar mi ficha completa</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      <span>Basado en la ficha educativa de Educación Primaria: <strong>My Favourite Wild Animal</strong>.</span>
+      <span>Las opciones A, B, C y D se reorganizan aleatoriamente en cada intento.</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 1. CURRICULUM DATA (GROUNDED IN WORKSHEET "MY FAVOURITE WILD ANIMAL")
+    // =========================================================================
+    const VOCAB_BANK = [
+      // Colors (9)
+      { en: `red`, es: `rojo`, cat: `colors`, swatch: `var(--swatch-red)` },
+      { en: `yellow`, es: `amarillo`, cat: `colors`, swatch: `var(--swatch-yellow)` },
+      { en: `orange`, es: `naranja`, cat: `colors`, swatch: `var(--swatch-orange)` },
+      { en: `blue`, es: `azul`, cat: `colors`, swatch: `var(--swatch-blue)` },
+      { en: `green`, es: `verde`, cat: `colors`, swatch: `var(--swatch-green)` },
+      { en: `brown`, es: `marrón`, cat: `colors`, swatch: `var(--swatch-brown)` },
+      { en: `grey`, es: `gris`, cat: `colors`, swatch: `var(--swatch-grey)` },
+      { en: `black`, es: `negro`, cat: `colors`, swatch: `var(--swatch-black)` },
+      { en: `white`, es: `blanco`, cat: `colors`, swatch: `var(--swatch-white)` },
+
+      // Sizes (3)
+      { en: `small`, es: `pequeño`, cat: `sizes` },
+      { en: `medium`, es: `mediano`, cat: `sizes` },
+      { en: `big`, es: `grande`, cat: `sizes` },
+
+      // Characteristics (4)
+      { en: `fast`, es: `rápido`, cat: `traits` },
+      { en: `slow`, es: `lento`, cat: `traits` },
+      { en: `tall`, es: `alto`, cat: `traits` },
+      { en: `short`, es: `bajo / corto`, cat: `traits` },
+
+      // Habitats / Places (4)
+      { en: `forest`, es: `bosque`, cat: `habitats` },
+      { en: `zoo`, es: `zoológico`, cat: `habitats` },
+      { en: `ocean`, es: `océano`, cat: `habitats` },
+      { en: `jungle`, es: `selva`, cat: `habitats` },
+
+      // Body parts (12)
+      { en: `head`, es: `cabeza`, cat: `body` },
+      { en: `arms`, es: `brazos`, cat: `body` },
+      { en: `legs`, es: `piernas / patas`, cat: `body` },
+      { en: `hands`, es: `manos`, cat: `body` },
+      { en: `feet`, es: `pies`, cat: `body` },
+      { en: `eyes`, es: `ojos`, cat: `body` },
+      { en: `ears`, es: `orejas`, cat: `body` },
+      { en: `tail`, es: `cola`, cat: `body` },
+      { en: `wings`, es: `alas`, cat: `body` },
+      { en: `feathers`, es: `plumas`, cat: `body` },
+      { en: `scales`, es: `escamas`, cat: `body` },
+      { en: `claws`, es: `garras`, cat: `body` },
+
+      // Grammar structures
+      { en: `It is big and fast.`, es: `Es grande y rápido.`, cat: `grammar` },
+      { en: `It lives in the jungle.`, es: `Vive en la selva.`, cat: `grammar` },
+      { en: `It has got four legs.`, es: `Tiene cuatro patas.`, cat: `grammar` },
+      { en: `It hasn't got wings.`, es: `No tiene alas.`, cat: `grammar` },
+      { en: `It can swim.`, es: `Puede nadar.`, cat: `grammar` },
+      { en: `It can't fly.`, es: `No puede volar.`, cat: `grammar` }
+    ];
+
+    const STAGES = [
+      {
+        id: 1,
+        title: `Colores y Tamaños`,
+        subtitle: `Colours, sizes & "It is..."`,
+        passScore: 6,
+        questions: [
+          {
+            category: `Colores`,
+            visual: { type: `swatch`, color: `var(--swatch-orange)`, label: `Color` },
+            promptEs: `Observa el color de esta mancha. ¿Cómo se dice en inglés?`,
+            englishSnippet: ``,
+            speechPrompt: `What colour is it?`,
+            modelSentence: `It is orange.`,
+            explanation: `«Orange» significa naranja (como el tigre o el zorro). Decimos «It is orange» para indicar su color.`,
+            correct: { text: `orange`, tts: `orange` },
+            distractors: [
+              { text: `yellow`, tts: `yellow` },
+              { text: `red`, tts: `red` },
+              { text: `brown`, tts: `brown` }
+            ]
+          },
+          {
+            category: `Colores`,
+            visual: { type: `swatch`, color: `var(--swatch-grey)`, label: `Elephant colour` },
+            promptEs: `El elefante es de color gris. ¿Qué palabra inglesa significa «gris»?`,
+            englishSnippet: `The elephant is ___.`,
+            speechPrompt: `The elephant is grey.`,
+            modelSentence: `The elephant is grey.`,
+            explanation: `«Grey» es gris. Recuerda los demás colores: «black» (negro), «white» (blanco) y «green» (verde).`,
+            correct: { text: `grey`, tts: `grey` },
+            distractors: [
+              { text: `black`, tts: `black` },
+              { text: `white`, tts: `white` },
+              { text: `green`, tts: `green` }
+            ]
+          },
+          {
+            category: `Colores`,
+            visual: { type: `palette`, colors: [`var(--swatch-red)`, `var(--swatch-blue)`, `var(--swatch-yellow)`] },
+            promptEs: `Escucha y lee la frase sobre este loro tropical. ¿Qué tres colores tiene?`,
+            englishSnippet: `The parrot is red, blue and yellow.`,
+            speechPrompt: `The parrot is red, blue and yellow.`,
+            modelSentence: `The parrot is red, blue and yellow.`,
+            explanation: `«Red» = rojo, «blue» = azul y «yellow» = amarillo. ¡Un loro muy colorido!`,
+            correct: { text: `Rojo, azul y amarillo` },
+            distractors: [
+              { text: `Verde, negro y blanco` },
+              { text: `Naranja, marrón y gris` },
+              { text: `Azul, verde y marrón` }
+            ]
+          },
+          {
+            category: `Colores`,
+            visual: { type: `palette`, colors: [`var(--swatch-black)`, `var(--swatch-white)`] },
+            promptEs: `Lee la descripción del oso panda y elige la traducción correcta:`,
+            englishSnippet: `It is black and white.`,
+            speechPrompt: `It is black and white.`,
+            modelSentence: `It is black and white.`,
+            explanation: `«Black» significa negro y «white» significa blanco. La estructura «It is...» sirve para describir cómo es.`,
+            correct: { text: `Es negro y blanco.` },
+            distractors: [
+              { text: `Es gris y marrón.` },
+              { text: `Es amarillo y naranja.` },
+              { text: `Es azul y rojo.` }
+            ]
+          },
+          {
+            category: `Colores`,
+            visual: { type: `palette`, colors: [`var(--swatch-green)`, `var(--swatch-brown)`] },
+            promptEs: `Si una rana o una tortuga es verde y marrón, ¿cómo lo decimos en inglés?`,
+            englishSnippet: ``,
+            speechPrompt: `It is green and brown.`,
+            modelSentence: `It is green and brown.`,
+            explanation: `«Green» es verde y «brown» es marrón. Juntos forman «It is green and brown».`,
+            correct: { text: `It is green and brown.`, tts: `It is green and brown.` },
+            distractors: [
+              { text: `It is red and grey.`, tts: `It is red and grey.` },
+              { text: `It is blue and white.`, tts: `It is blue and white.` },
+              { text: `It is yellow and black.`, tts: `It is yellow and black.` }
+            ]
+          },
+          {
+            category: `Tamaños`,
+            visual: { type: `size`, mode: `big` },
+            promptEs: `La ballena azul es un animal enorme. Completa la frase en inglés:`,
+            englishSnippet: `The whale is very ___.`,
+            speechPrompt: `The whale is very big.`,
+            modelSentence: `The whale is very big.`,
+            explanation: `«Big» significa grande. «Small» es pequeño, «medium» es mediano y «short» es corto o bajo.`,
+            correct: { text: `big`, tts: `big` },
+            distractors: [
+              { text: `small`, tts: `small` },
+              { text: `medium`, tts: `medium` },
+              { text: `short`, tts: `short` }
+            ]
+          },
+          {
+            category: `Tamaños`,
+            visual: { type: `size`, mode: `small` },
+            promptEs: `Un ratón o un colibrí es pequeño. ¿Qué palabra significa «pequeño»?`,
+            englishSnippet: `It is ___.`,
+            speechPrompt: `It is small.`,
+            modelSentence: `It is small.`,
+            explanation: `«Small» significa pequeño. Se pronuncia parecido a «smol».`,
+            correct: { text: `small`, tts: `small` },
+            distractors: [
+              { text: `big`, tts: `big` },
+              { text: `tall`, tts: `tall` },
+              { text: `medium`, tts: `medium` }
+            ]
+          },
+          {
+            category: `Tamaños y Gramática`,
+            visual: { type: `size`, mode: `medium` },
+            promptEs: `¿Cuál de estas frases en inglés significa «Es de tamaño mediano»?`,
+            englishSnippet: ``,
+            speechPrompt: `It is medium.`,
+            modelSentence: `It is medium.`,
+            explanation: `Para indicar el tamaño usamos el verbo «It is...» seguido de «small», «medium» o «big».`,
+            correct: { text: `It is medium.`, tts: `It is medium.` },
+            distractors: [
+              { text: `It is big.`, tts: `It is big.` },
+              { text: `It is small.`, tts: `It is small.` },
+              { text: `It has got medium.`, tts: `It has got medium.` }
+            ]
+          }
+        ]
+      },
+      {
+        id: 2,
+        title: `Hábitats y Características`,
+        subtitle: `Habitats, traits & "It lives in..."`,
+        passScore: 6,
+        questions: [
+          {
+            category: `Hábitats`,
+            visual: { type: `habitat`, place: `ocean` },
+            promptEs: `El tiburón y el delfín viven en el océano. Completa la frase:`,
+            englishSnippet: `It lives in the ___.`,
+            speechPrompt: `It lives in the ocean.`,
+            modelSentence: `It lives in the ocean.`,
+            explanation: `«Ocean» es océano. Recuerda añadir la -s en «lives» porque hablamos de un animal («It lives in...»).`,
+            correct: { text: `ocean`, tts: `ocean` },
+            distractors: [
+              { text: `forest`, tts: `forest` },
+              { text: `jungle`, tts: `jungle` },
+              { text: `zoo`, tts: `zoo` }
+            ]
+          },
+          {
+            category: `Hábitats`,
+            visual: { type: `habitat`, place: `jungle` },
+            promptEs: `El mono y el tucán viven entre lianas y árboles tropicales. ¿Cómo se dice «selva» en inglés?`,
+            englishSnippet: `It lives in the ___.`,
+            speechPrompt: `It lives in the jungle.`,
+            modelSentence: `It lives in the jungle.`,
+            explanation: `«Jungle» significa selva. ¡No la confundas con «forest» (bosque)!`,
+            correct: { text: `jungle`, tts: `jungle` },
+            distractors: [
+              { text: `ocean`, tts: `ocean` },
+              { text: `forest`, tts: `forest` },
+              { text: `zoo`, tts: `zoo` }
+            ]
+          },
+          {
+            category: `Hábitats`,
+            visual: { type: `habitat`, place: `forest` },
+            promptEs: `Escucha esta frase sobre el oso pardo. ¿Qué significa en español?`,
+            englishSnippet: `It lives in the forest.`,
+            speechPrompt: `It lives in the forest.`,
+            modelSentence: `It lives in the forest.`,
+            explanation: `«It lives in the forest» significa «Vive en el bosque».`,
+            correct: { text: `Vive en el bosque.` },
+            distractors: [
+              { text: `Vive en el océano.` },
+              { text: `Vive en el zoológico.` },
+              { text: `Vive en la selva.` }
+            ]
+          },
+          {
+            category: `Hábitats`,
+            visual: { type: `habitat`, place: `zoo` },
+            promptEs: `Si podemos visitar a un animal en el zoológico, ¿qué lugar completamos?`,
+            englishSnippet: `It lives in a ___.`,
+            speechPrompt: `It lives in a zoo.`,
+            modelSentence: `It lives in a zoo.`,
+            explanation: `«Zoo» es zoológico en inglés. Es una palabra corta muy fácil de recordar.`,
+            correct: { text: `zoo`, tts: `zoo` },
+            distractors: [
+              { text: `ocean`, tts: `ocean` },
+              { text: `forest`, tts: `forest` },
+              { text: `jungle`, tts: `jungle` }
+            ]
+          },
+          {
+            category: `Características`,
+            visual: { type: `trait`, kind: `fast` },
+            promptEs: `El guepardo corre a toda velocidad. ¿Cómo decimos «Es rápido» en inglés?`,
+            englishSnippet: ``,
+            speechPrompt: `It is fast.`,
+            modelSentence: `It is fast.`,
+            explanation: `«Fast» significa rápido. Usamos «It is fast» para describir su velocidad.`,
+            correct: { text: `It is fast.`, tts: `It is fast.` },
+            distractors: [
+              { text: `It is slow.`, tts: `It is slow.` },
+              { text: `It is short.`, tts: `It is short.` },
+              { text: `It is tall.`, tts: `It is tall.` }
+            ]
+          },
+          {
+            category: `Características`,
+            visual: { type: `trait`, kind: `slow` },
+            promptEs: `La tortuga camina despacito. ¿Qué adjetivo falta en «The turtle is ___»?`,
+            englishSnippet: `The turtle is ___.`,
+            speechPrompt: `The turtle is slow.`,
+            modelSentence: `The turtle is slow.`,
+            explanation: `«Slow» significa lento. Es justo lo contrario de «fast» (rápido).`,
+            correct: { text: `slow`, tts: `slow` },
+            distractors: [
+              { text: `fast`, tts: `fast` },
+              { text: `tall`, tts: `tall` },
+              { text: `big`, tts: `big` }
+            ]
+          },
+          {
+            category: `Características`,
+            visual: { type: `trait`, kind: `tall` },
+            promptEs: `La jirafa alcanza las hojas más altas de los árboles. Completa:`,
+            englishSnippet: `The giraffe is very ___.`,
+            speechPrompt: `The giraffe is very tall.`,
+            modelSentence: `The giraffe is very tall.`,
+            explanation: `«Tall» significa alto/a. Se usa para altura vertical, como en jirafas o árboles.`,
+            correct: { text: `tall`, tts: `tall` },
+            distractors: [
+              { text: `short`, tts: `short` },
+              { text: `slow`, tts: `slow` },
+              { text: `small`, tts: `small` }
+            ]
+          },
+          {
+            category: `Características`,
+            visual: { type: `trait`, kind: `short` },
+            promptEs: `¿Cuál es la palabra inglesa opuesta a «tall» (alto) y «long» (largo)?`,
+            englishSnippet: `It is ___.`,
+            speechPrompt: `It is short.`,
+            modelSentence: `It is short.`,
+            explanation: `«Short» significa bajo o corto (por ejemplo, «short legs» = patas cortas).`,
+            correct: { text: `short`, tts: `short` },
+            distractors: [
+              { text: `tall`, tts: `tall` },
+              { text: `fast`, tts: `fast` },
+              { text: `big`, tts: `big` }
+            ]
+          }
+        ]
+      },
+      {
+        id: 3,
+        title: `Partes del Cuerpo I`,
+        subtitle: `Head to feet & "It has got / hasn't got"`,
+        passScore: 6,
+        questions: [
+          {
+            category: `Partes del cuerpo`,
+            visual: { type: `body`, part: `head` },
+            promptEs: `El león tiene una melena alrededor de su cabeza. ¿Cómo se dice «cabeza» en inglés?`,
+            englishSnippet: `It has got a big ___.`,
+            speechPrompt: `It has got a big head.`,
+            modelSentence: `It has got a big head.`,
+            explanation: `«Head» significa cabeza. Decimos «It has got a big head» (Tiene una cabeza grande).`,
+            correct: { text: `head`, tts: `head` },
+            distractors: [
+              { text: `ears`, tts: `ears` },
+              { text: `legs`, tts: `legs` },
+              { text: `feet`, tts: `feet` }
+            ]
+          },
+          {
+            category: `Partes del cuerpo`,
+            visual: { type: `body`, part: `ears` },
+            promptEs: `El elefante africano tiene dos orejas enormes. Completa la frase:`,
+            englishSnippet: `The elephant has got two big ___.`,
+            speechPrompt: `The elephant has got two big ears.`,
+            modelSentence: `The elephant has got two big ears.`,
+            explanation: `«Ears» son orejas. No las confundas con «eyes» (ojos).`,
+            correct: { text: `ears`, tts: `ears` },
+            distractors: [
+              { text: `eyes`, tts: `eyes` },
+              { text: `hands`, tts: `hands` },
+              { text: `feet`, tts: `feet` }
+            ]
+          },
+          {
+            category: `Partes del cuerpo`,
+            visual: { type: `body`, part: `eyes` },
+            promptEs: `El búho tiene grandes «eyes» para ver de noche. ¿Qué significa «eyes»?`,
+            englishSnippet: `It has got big yellow eyes.`,
+            speechPrompt: `It has got big yellow eyes.`,
+            modelSentence: `It has got big yellow eyes.`,
+            explanation: `«Eyes» significa ojos. «Big yellow eyes» = grandes ojos amarillos.`,
+            correct: { text: `Ojos` },
+            distractors: [
+              { text: `Orejas` },
+              { text: `Manos` },
+              { text: `Pies` }
+            ]
+          },
+          {
+            category: `Partes del cuerpo`,
+            visual: { type: `body`, part: `arms` },
+            promptEs: `Lee la descripción sobre el mono y selecciona su significado exacto:`,
+            englishSnippet: `The monkey has got long arms and two hands.`,
+            speechPrompt: `The monkey has got long arms and two hands.`,
+            modelSentence: `The monkey has got long arms and two hands.`,
+            explanation: `«Arms» son brazos y «hands» son manos. ¡El mono los usa para trepar!`,
+            correct: { text: `El mono tiene brazos largos y dos manos.` },
+            distractors: [
+              { text: `El mono tiene piernas cortas y dos orejas.` },
+              { text: `El mono tiene ojos grandes y dos pies.` },
+              { text: `El mono no tiene brazos ni manos.` }
+            ]
+          },
+          {
+            category: `Partes del cuerpo`,
+            visual: { type: `body`, part: `legs` },
+            promptEs: `El canguro salta usando sus piernas y pies fuertes. ¿Qué dos palabras faltan?`,
+            englishSnippet: `It has got strong ___ and ___.`,
+            speechPrompt: `It has got strong legs and feet.`,
+            modelSentence: `It has got strong legs and feet.`,
+            explanation: `«Legs» significa piernas/patas y «feet» significa pies (en singular es «foot»).`,
+            correct: { text: `legs and feet`, tts: `legs and feet` },
+            distractors: [
+              { text: `arms and hands`, tts: `arms and hands` },
+              { text: `eyes and ears`, tts: `eyes and ears` },
+              { text: `head and ears`, tts: `head and ears` }
+            ]
+          },
+          {
+            category: `Gramática: Has got`,
+            visual: { type: `animal`, animal: `lion` },
+            promptEs: `¿Qué frase está escrita correctamente para decir «El león tiene cuatro patas»?`,
+            englishSnippet: ``,
+            speechPrompt: `The lion has got four legs.`,
+            modelSentence: `The lion has got four legs.`,
+            explanation: `Para expresar posesión con un animal («It / The lion») usamos siempre «has got».`,
+            correct: { text: `The lion has got four legs.`, tts: `The lion has got four legs.` },
+            distractors: [
+              { text: `The lion is four legs.`, tts: `The lion is four legs.` },
+              { text: `The lion can four legs.`, tts: `The lion can four legs.` },
+              { text: `The lion hasn't got four legs.`, tts: `The lion hasn't got four legs.` }
+            ]
+          },
+          {
+            category: `Gramática: Hasn't got`,
+            visual: { type: `animal`, animal: `snake` },
+            promptEs: `La serpiente NO tiene brazos ni piernas. ¿Cómo se expresa en negativo?`,
+            englishSnippet: ``,
+            speechPrompt: `It hasn't got arms or legs.`,
+            modelSentence: `It hasn't got arms or legs.`,
+            explanation: `La forma negativa de «has got» es «hasn't got» (no tiene).`,
+            correct: { text: `It hasn't got arms or legs.`, tts: `It hasn't got arms or legs.` },
+            distractors: [
+              { text: `It has got arms and legs.`, tts: `It has got arms and legs.` },
+              { text: `It isn't arms or legs.`, tts: `It isn't arms or legs.` },
+              { text: `It can't arms or legs.`, tts: `It can't arms or legs.` }
+            ]
+          },
+          {
+            category: `Comprensión oral`,
+            visual: { type: `audio` },
+            promptEs: `Escucha la pista en inglés con atención y elige la traducción correcta:`,
+            englishSnippet: `It has got two small ears and four short legs.`,
+            speechPrompt: `It has got two small ears and four short legs.`,
+            modelSentence: `It has got two small ears and four short legs.`,
+            explanation: `«Two small ears» = dos orejas pequeñas; «four short legs» = cuatro patas cortas.`,
+            correct: { text: `Tiene dos orejas pequeñas y cuatro patas cortas.` },
+            distractors: [
+              { text: `Tiene dos ojos grandes y brazos largos.` },
+              { text: `Tiene una cabeza grande y dos manos.` },
+              { text: `No tiene orejas ni pies.` }
+            ]
+          }
+        ]
+      },
+      {
+        id: 4,
+        title: `Alas, Plumas, Escamas y Garras`,
+        subtitle: `Body parts II & "It can / can't..."`,
+        passScore: 6,
+        questions: [
+          {
+            category: `Partes del cuerpo`,
+            visual: { type: `body`, part: `tail` },
+            promptEs: `Muchos animales como el mono o el cocodrilo tienen una cola larga. ¿Cómo se dice «cola»?`,
+            englishSnippet: `It has got a long ___.`,
+            speechPrompt: `It has got a long tail.`,
+            modelSentence: `It has got a long tail.`,
+            explanation: `«Tail» significa cola o rabo. ¡Cuidado con confundirla con «tall» (alto)!`,
+            correct: { text: `tail`, tts: `tail` },
+            distractors: [
+              { text: `wings`, tts: `wings` },
+              { text: `claws`, tts: `claws` },
+              { text: `scales`, tts: `scales` }
+            ]
+          },
+          {
+            category: `Partes del cuerpo`,
+            visual: { type: `body`, part: `wings` },
+            promptEs: `Las aves vuelan gracias a sus alas y plumas. Completa la frase:`,
+            englishSnippet: `A bird has got ___ and ___.`,
+            speechPrompt: `A bird has got wings and feathers.`,
+            modelSentence: `A bird has got wings and feathers.`,
+            explanation: `«Wings» son alas y «feathers» son plumas. Todas las aves tienen alas y plumas.`,
+            correct: { text: `wings and feathers`, tts: `wings and feathers` },
+            distractors: [
+              { text: `scales and claws`, tts: `scales and claws` },
+              { text: `ears and hands`, tts: `ears and hands` },
+              { text: `arms and scales`, tts: `arms and scales` }
+            ]
+          },
+          {
+            category: `Partes del cuerpo`,
+            visual: { type: `body`, part: `scales` },
+            promptEs: `Los peces, tiburones y cocodrilos tienen el cuerpo cubierto de escamas. ¿Qué palabra es «escamas»?`,
+            englishSnippet: `It has got ___.`,
+            speechPrompt: `It has got scales.`,
+            modelSentence: `It has got scales.`,
+            explanation: `«Scales» significa escamas. Los peces y muchos reptiles tienen escamas.`,
+            correct: { text: `scales`, tts: `scales` },
+            distractors: [
+              { text: `feathers`, tts: `feathers` },
+              { text: `claws`, tts: `claws` },
+              { text: `tail`, tts: `tail` }
+            ]
+          },
+          {
+            category: `Partes del cuerpo`,
+            visual: { type: `body`, part: `claws` },
+            promptEs: `El águila y el tigre tienen «sharp claws». ¿Qué significa «claws»?`,
+            englishSnippet: `It has got sharp claws.`,
+            speechPrompt: `It has got sharp claws.`,
+            modelSentence: `It has got sharp claws.`,
+            explanation: `«Claws» significa garras. «Sharp claws» = garras afiladas.`,
+            correct: { text: `Garras` },
+            distractors: [
+              { text: `Plumas` },
+              { text: `Escamas` },
+              { text: `Alas` }
+            ]
+          },
+          {
+            category: `Gramática: Can`,
+            visual: { type: `animal`, animal: `shark` },
+            promptEs: `El tiburón sabe nadar en el océano. ¿Cómo decimos «Puede nadar»?`,
+            englishSnippet: ``,
+            speechPrompt: `It can swim.`,
+            modelSentence: `It can swim.`,
+            explanation: `Para expresar habilidades usamos «It can + verbo». «Swim» = nadar, así que «It can swim».`,
+            correct: { text: `It can swim.`, tts: `It can swim.` },
+            distractors: [
+              { text: `It has got swim.`, tts: `It has got swim.` },
+              { text: `It is swim.`, tts: `It is swim.` },
+              { text: `It lives swim.`, tts: `It lives swim.` }
+            ]
+          },
+          {
+            category: `Gramática: Can't`,
+            visual: { type: `animal`, animal: `penguin` },
+            promptEs: `El pingüino tiene alas, pero NO puede volar. Completa:`,
+            englishSnippet: `A penguin ___ fly.`,
+            speechPrompt: `A penguin can't fly.`,
+            modelSentence: `A penguin can't fly.`,
+            explanation: `«Can't» significa «no puede». «A penguin can't fly» = Un pingüino no puede volar.`,
+            correct: { text: `can't`, tts: `can't` },
+            distractors: [
+              { text: `can`, tts: `can` },
+              { text: `has got`, tts: `has got` },
+              { text: `lives`, tts: `lives` }
+            ]
+          },
+          {
+            category: `Gramática: Hasn't got`,
+            visual: { type: `animal`, animal: `fish` },
+            promptEs: `Completa esta frase sobre un pez: «Tiene escamas, pero NO tiene alas ni patas».`,
+            englishSnippet: `It has got scales, but it ___ wings or legs.`,
+            speechPrompt: `It has got scales, but it hasn't got wings or legs.`,
+            modelSentence: `It has got scales, but it hasn't got wings or legs.`,
+            explanation: `Usamos «hasn't got» porque hablamos de partes del cuerpo que el animal NO tiene.`,
+            correct: { text: `hasn't got`, tts: `hasn't got` },
+            distractors: [
+              { text: `has got`, tts: `has got` },
+              { text: `can`, tts: `can` },
+              { text: `is`, tts: `is` }
+            ]
+          },
+          {
+            category: `Síntesis`,
+            visual: { type: `animal`, animal: `parrot` },
+            promptEs: `¿Qué descripción en inglés es verdadera para un loro (parrot)?`,
+            englishSnippet: ``,
+            speechPrompt: `It has got feathers and it can fly.`,
+            modelSentence: `It has got feathers and it can fly.`,
+            explanation: `El loro tiene plumas («feathers») y alas, por eso puede volar («it can fly»).`,
+            correct: { text: `It has got feathers and it can fly.`, tts: `It has got feathers and it can fly.` },
+            distractors: [
+              { text: `It has got scales and it can't fly.`, tts: `It has got scales and it can't fly.` },
+              { text: `It hasn't got wings and it lives in the ocean.`, tts: `It hasn't got wings and it lives in the ocean.` },
+              { text: `It has got four legs and big ears.`, tts: `It has got four legs and big ears.` }
+            ]
+          }
+        ]
+      },
+      {
+        id: 5,
+        title: `¡El Gran Desafío Animal!`,
+        subtitle: `Adivinanzas y todas las estructuras`,
+        passScore: 6,
+        questions: [
+          {
+            category: `Adivinanza`,
+            visual: { type: `riddle` },
+            promptEs: `Lee y escucha las pistas. ¿Qué animal salvaje es?`,
+            englishSnippet: `It is orange and brown. It has got a big head, sharp claws and a long tail. It can run fast.`,
+            speechPrompt: `It is orange and brown. It has got a big head, sharp claws and a long tail. It can run fast.`,
+            modelSentence: `It is a lion. It is orange and brown.`,
+            explanation: `¡Es el león! Es naranja y marrón, tiene cabeza grande, garras afiladas, cola larga y corre rápido.`,
+            correct: { text: `Lion (León)`, tts: `lion` },
+            distractors: [
+              { text: `Shark (Tiburón)`, tts: `shark` },
+              { text: `Parrot (Loro)`, tts: `parrot` },
+              { text: `Turtle (Tortuga)`, tts: `turtle` }
+            ]
+          },
+          {
+            category: `Adivinanza`,
+            visual: { type: `riddle` },
+            promptEs: `Escucha esta descripción del océano. ¿De qué animal hablamos?`,
+            englishSnippet: `It is grey and white. It is big and fast. It lives in the ocean. It has got scales and a tail, and it hasn't got legs. It can swim.`,
+            speechPrompt: `It is grey and white. It is big and fast. It lives in the ocean. It has got scales and a tail, and it hasn't got legs. It can swim.`,
+            modelSentence: `It is a shark. It lives in the ocean.`,
+            explanation: `¡Es el tiburón! Gris y blanco, grande, rápido, vive en el océano, no tiene patas y sabe nadar.`,
+            correct: { text: `Shark (Tiburón)`, tts: `shark` },
+            distractors: [
+              { text: `Elephant (Elefante)`, tts: `elephant` },
+              { text: `Monkey (Mono)`, tts: `monkey` },
+              { text: `Giraffe (Jirafa)`, tts: `giraffe` }
+            ]
+          },
+          {
+            category: `Adivinanza`,
+            visual: { type: `riddle` },
+            promptEs: `Descubre el animal a partir de estas pistas en inglés:`,
+            englishSnippet: `It is yellow and brown. It is very tall! It has got four long legs, a small head and a tail. It can't fly.`,
+            speechPrompt: `It is yellow and brown. It is very tall. It has got four long legs, a small head and a tail. It can't fly.`,
+            modelSentence: `It is a giraffe. It is very tall.`,
+            explanation: `¡Es la jirafa! Amarilla y marrón, muy alta («tall»), con cuatro patas largas y cabeza pequeña.`,
+            correct: { text: `Giraffe (Jirafa)`, tts: `giraffe` },
+            distractors: [
+              { text: `Turtle (Tortuga)`, tts: `turtle` },
+              { text: `Penguin (Pingüino)`, tts: `penguin` },
+              { text: `Crocodile (Cocodrilo)`, tts: `crocodile` }
+            ]
+          },
+          {
+            category: `Adivinanza`,
+            visual: { type: `riddle` },
+            promptEs: `¿Qué animal de la selva cumple todas estas pistas?`,
+            englishSnippet: `It is red, blue, green and yellow. It is small. It lives in the jungle. It has got wings and feathers. It can fly.`,
+            speechPrompt: `It is red, blue, green and yellow. It is small. It lives in the jungle. It has got wings and feathers. It can fly.`,
+            modelSentence: `It is a parrot. It has got wings and feathers.`,
+            explanation: `¡Es el loro! Tiene colores brillantes, vive en la selva, posee alas y plumas y puede volar.`,
+            correct: { text: `Parrot (Loro)`, tts: `parrot` },
+            distractors: [
+              { text: `Bear (Oso)`, tts: `bear` },
+              { text: `Elephant (Elefante)`, tts: `elephant` },
+              { text: `Shark (Tiburón)`, tts: `shark` }
+            ]
+          },
+          {
+            category: `Gramática: Hábitat`,
+            visual: { type: `habitat`, place: `jungle` },
+            promptEs: `Queremos decir «El mono vive en la selva». ¿Qué expresión completa la frase?`,
+            englishSnippet: `The monkey ___ the jungle.`,
+            speechPrompt: `The monkey lives in the jungle.`,
+            modelSentence: `The monkey lives in the jungle.`,
+            explanation: `La estructura correcta para el lugar donde habita un animal es «It / The monkey lives in...».`,
+            correct: { text: `lives in`, tts: `lives in` },
+            distractors: [
+              { text: `has got`, tts: `has got` },
+              { text: `is`, tts: `is` },
+              { text: `can`, tts: `can` }
+            ]
+          },
+          {
+            category: `Gramática: Habilidad negativa`,
+            visual: { type: `animal`, animal: `elephant` },
+            promptEs: `¿Cómo se dice correctamente «El elefante no puede saltar»?`,
+            englishSnippet: ``,
+            speechPrompt: `The elephant can't jump.`,
+            modelSentence: `The elephant can't jump.`,
+            explanation: `Para habilidades que no puede hacer usamos «can't + verbo»: «The elephant can't jump».`,
+            correct: { text: `The elephant can't jump.`, tts: `The elephant can't jump.` },
+            distractors: [
+              { text: `The elephant hasn't got jump.`, tts: `The elephant hasn't got jump.` },
+              { text: `The elephant isn't jump.`, tts: `The elephant isn't jump.` },
+              { text: `The elephant lives not jump.`, tts: `The elephant lives not jump.` }
+            ]
+          },
+          {
+            category: `Descripción completa`,
+            visual: { type: `animal`, animal: `crocodile` },
+            promptEs: `Elige la frase que describe de verdad a un cocodrilo:`,
+            englishSnippet: ``,
+            speechPrompt: `It is green, it has got scales and claws, and it can swim.`,
+            modelSentence: `It is green, it has got scales and claws, and it can swim.`,
+            explanation: `El cocodrilo es verde («green»), tiene escamas («scales») y garras («claws»), y sabe nadar («can swim»).`,
+            correct: { text: `It is green, it has got scales and claws, and it can swim.`, tts: `It is green, it has got scales and claws, and it can swim.` },
+            distractors: [
+              { text: `It is white, it has got feathers and wings, and it can fly.`, tts: `It is white, it has got feathers and wings, and it can fly.` },
+              { text: `It is tall, it lives in the ocean, and it hasn't got a tail.`, tts: `It is tall, it lives in the ocean, and it hasn't got a tail.` },
+              { text: `It is small and red, and it has got two hands.`, tts: `It is small and red, and it has got two hands.` }
+            ]
+          },
+          {
+            category: `Mi Ficha Final`,
+            visual: { type: `habitat`, place: `forest` },
+            promptEs: `Completa la ficha final del oso: «Vive en el bosque. Tiene cuatro patas y garras».`,
+            englishSnippet: `My favourite wild animal is the bear. It is brown and big. It ___ in the forest. It ___ four legs and claws.`,
+            speechPrompt: `My favourite wild animal is the bear. It is brown and big. It lives in the forest. It has got four legs and claws.`,
+            modelSentence: `It lives in the forest. It has got four legs and claws.`,
+            explanation: `¡Enhorabuena! «Lives» indica dónde vive y «has got» indica las partes del cuerpo que tiene.`,
+            correct: { text: `lives / has got`, tts: `lives, has got` },
+            distractors: [
+              { text: `is / can't`, tts: `is, can't` },
+              { text: `has got / lives`, tts: `has got, lives` },
+              { text: `can / hasn't got`, tts: `can, hasn't got` }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE & PERSISTENCE
+    // =========================================================================
+    const LETTERS = [`A`, `B`, `C`, `D`];
+
+    let appState = {
+      unlockedStage: 1,
+      stageStars: {},      // { "1": 3, "2": 2 ... }
+      stageBestScores: {}, // { "1": 8, "2": 7 ... }
+      totalXp: 0,
+      bestStreak: 0,
+      accent: `en-GB`,
+      speechRate: 0.95,
+      autoSpeak: true,
+      sfxEnabled: true
+    };
+
+    let runtime = {
+      activeStageId: 1,
+      currentIndex: 0,
+      stageScore: 0,
+      currentStreak: 0,
+      answeredCurrent: false,
+      shuffledQuestions: [],
+      attemptReview: [],
+      vocabFilter: `all`
+    };
+
+    let availableVoices = [];
+    let audioCtx = null;
+
+    // =========================================================================
+    // 3. SPEECH SYNTHESIS (PRECISE ENGLISH PRONUNCIATION) & WEB AUDIO SFX
+    // =========================================================================
+    function refreshVoices() {
+      if (!(`speechSynthesis` in window)) return;
+      availableVoices = window.speechSynthesis.getVoices() || [];
+      updateVoiceStatus();
+    }
+
+    function pickEnglishVoice(preferredLocale) {
+      if (!availableVoices.length && `speechSynthesis` in window) {
+        availableVoices = window.speechSynthesis.getVoices() || [];
+      }
+      if (!availableVoices.length) return null;
+
+      const exactMatches = availableVoices.filter(v => v.lang && v.lang.toLowerCase().startsWith(preferredLocale.toLowerCase()));
+      const anyEnglish = availableVoices.filter(v => v.lang && v.lang.toLowerCase().startsWith(`en`));
+      const pool = exactMatches.length ? exactMatches : anyEnglish;
+      if (!pool.length) return null;
+
+      // Prefer natural / local / Google / Daniel / Samantha / Libby voices
+      const preferred = pool.find(v => /google|natural|neural|daniel|serena|samantha|libby|kate|karen/i.test(v.name));
+      return preferred || pool[0];
+    }
+
+    function updateVoiceStatus() {
+      const el = document.getElementById(`voice-status-text`);
+      if (!el) return;
+      if (!(`speechSynthesis` in window)) {
+        el.textContent = `Síntesis de voz no disponible en este navegador.`;
+        return;
+      }
+      const voice = pickEnglishVoice(appState.accent);
+      el.textContent = voice
+        ? `Voz inglesa activa: ${voice.name} (${voice.lang})`
+        : `Voz inglesa lista (${appState.accent})`;
+    }
+
+    function speakEnglish(text, onDone) {
+      if (!text || !(`speechSynthesis` in window)) {
+        if (typeof onDone === `function`) onDone();
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = appState.accent;
+        utter.rate = appState.speechRate;
+        utter.pitch = 1.03;
+        const voice = pickEnglishVoice(appState.accent);
+        if (voice) utter.voice = voice;
+        utter.onend = function () {
+          if (typeof onDone === `function`) onDone();
+        };
+        utter.onerror = function () {
+          if (typeof onDone === `function`) onDone();
+        };
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        if (typeof onDone === `function`) onDone();
+      }
+    }
+
+    function playSfx(kind) {
+      if (!appState.sfxEnabled) return;
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === `suspended`) audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const playTone = function (freq, startOffset, duration, type) {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type || `sine`;
+          osc.frequency.setValueAtTime(freq, now + startOffset);
+          gain.gain.setValueAtTime(0.001, now + startOffset);
+          gain.gain.exponentialRampToValueAtTime(0.11, now + startOffset + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + startOffset + duration);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + startOffset);
+          osc.stop(now + startOffset + duration + 0.02);
+        };
+
+        if (kind === `correct`) {
+          playTone(523.25, 0, 0.14, `triangle`);
+          playTone(659.25, 0.09, 0.18, `triangle`);
+          playTone(783.99, 0.18, 0.24, `triangle`);
+        } else if (kind === `wrong`) {
+          playTone(300, 0, 0.16, `sine`);
+          playTone(240, 0.12, 0.22, `sine`);
+        } else if (kind === `unlock`) {
+          playTone(523.25, 0, 0.12, `triangle`);
+          playTone(659.25, 0.1, 0.12, `triangle`);
+          playTone(783.99, 0.2, 0.14, `triangle`);
+          playTone(1046.5, 0.32, 0.3, `triangle`);
+        }
+      } catch (e) {
+        // Ignore audio context errors silently
+      }
+    }
+
+    // =========================================================================
+    // 4. RANDOMIZATION WITH VARIED A/B/C/D DISTRIBUTION
+    // =========================================================================
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function buildRandomizedStageQuestions(stage) {
+      // Distribute correct answer positions evenly across A (0), B (1), C (2), D (3)
+      const count = stage.questions.length;
+      const targetSlots = [];
+      for (let i = 0; i < count; i++) {
+        targetSlots.push(i % 4);
+      }
+      const shuffledSlots = shuffleArray(targetSlots);
+
+      return stage.questions.map(function (q, idx) {
+        const targetPos = shuffledSlots[idx];
+        const shuffledDistractors = shuffleArray(q.distractors);
+        const options = [];
+        let dIdx = 0;
+
+        for (let slot = 0; slot < 4; slot++) {
+          if (slot === targetPos) {
+            options.push({
+              letter: LETTERS[slot],
+              text: q.correct.text,
+              tts: q.correct.tts || ``,
+              isCorrect: true
+            });
+          } else {
+            const dist = shuffledDistractors[dIdx++];
+            options.push({
+              letter: LETTERS[slot],
+              text: dist.text,
+              tts: dist.tts || ``,
+              isCorrect: false
+            });
+          }
+        }
+        return {
+          category: q.category,
+          visual: q.visual,
+          promptEs: q.promptEs,
+          englishSnippet: q.englishSnippet,
+          speechPrompt: q.speechPrompt,
+          modelSentence: q.modelSentence,
+          explanation: q.explanation,
+          options: options
+        };
+      });
+    }
+
+    // =========================================================================
+    // 5. VISUAL SVG GENERATOR (ZERO EXTERNAL IMAGES, TOKEN-BASED COLORS)
+    // =========================================================================
+    function renderVisualSvg(visual) {
+      if (!visual) return ``;
+
+      if (visual.type === `swatch`) {
+        return `
+          <svg width="110" height="110" viewBox="0 0 110 110" aria-hidden="true">
+            <circle cx="55" cy="55" r="42" fill="${visual.color}" stroke="var(--outline)" stroke-width="4" />
+            <circle cx="40" cy="40" r="10" fill="var(--swatch-white)" opacity="0.35" />
+          </svg>
+          <span class="control-label">${visual.label}</span>
+        `;
+      }
+
+      if (visual.type === `palette`) {
+        const circles = visual.colors.map(function (c, i) {
+          const cx = 34 + i * 38;
+          return `<circle cx="${cx}" cy="46" r="24" fill="${c}" stroke="var(--outline)" stroke-width="3" />`;
+        }).join(``);
+        const w = 32 + visual.colors.length * 40;
+        return `
+          <svg width="${w}" height="92" viewBox="0 0 ${w} 92" aria-hidden="true">${circles}</svg>
+          <span class="control-label">Colores en inglés</span>
+        `;
+      }
+
+      if (visual.type === `size`) {
+        return `
+          <svg width="210" height="96" viewBox="0 0 210 96" aria-hidden="true">
+            <circle cx="38" cy="54" r="${visual.mode === 'small' ? 14 : 18}" fill="${visual.mode === 'small' ? 'var(--primary)' : 'var(--outline-variant)'}" />
+            <circle cx="100" cy="50" r="${visual.mode === 'medium' ? 28 : 24}" fill="${visual.mode === 'medium' ? 'var(--primary)' : 'var(--outline-variant)'}" />
+            <circle cx="168" cy="46" r="${visual.mode === 'big' ? 38 : 30}" fill="${visual.mode === 'big' ? 'var(--primary)' : 'var(--outline-variant)'}" />
+          </svg>
+          <span class="control-label">Tamaño: ${visual.mode === 'big' ? 'grande' : visual.mode === 'medium' ? 'mediano' : 'pequeño'}</span>
+        `;
+      }
+
+      if (visual.type === `habitat`) {
+        if (visual.place === `ocean`) {
+          return `
+            <svg width="180" height="100" viewBox="0 0 180 100" aria-hidden="true">
+              <rect x="8" y="16" width="164" height="72" rx="22" fill="var(--tertiary-container)" />
+              <path d="M16 54 Q36 42 56 54 T96 54 T136 54 T164 54" stroke="var(--tertiary)" stroke-width="5" fill="none" stroke-linecap="round" />
+              <path d="M16 70 Q36 58 56 70 T96 70 T136 70 T164 70" stroke="var(--swatch-blue)" stroke-width="4" fill="none" stroke-linecap="round" />
+            </svg>
+            <span class="control-label">Hábitat marino</span>
+          `;
+        }
+        if (visual.place === `jungle`) {
+          return `
+            <svg width="180" height="100" viewBox="0 0 180 100" aria-hidden="true">
+              <rect x="8" y="14" width="164" height="74" rx="22" fill="var(--positive-container)" />
+              <ellipse cx="54" cy="52" rx="28" ry="24" fill="var(--animal-leaf)" />
+              <ellipse cx="122" cy="50" rx="30" ry="26" fill="var(--swatch-green)" />
+              <path d="M90 16 Q80 45 96 74" stroke="var(--swatch-brown)" stroke-width="5" fill="none" stroke-linecap="round" />
+            </svg>
+            <span class="control-label">Hábitat tropical</span>
+          `;
+        }
+        if (visual.place === `forest`) {
+          return `
+            <svg width="180" height="100" viewBox="0 0 180 100" aria-hidden="true">
+              <rect x="8" y="14" width="164" height="74" rx="22" fill="var(--positive-container)" />
+              <rect x="52" y="56" width="10" height="24" fill="var(--swatch-brown)" rx="3" />
+              <polygon points="57,20 32,60 82,60" fill="var(--swatch-green)" />
+              <rect x="116" y="56" width="10" height="24" fill="var(--swatch-brown)" rx="3" />
+              <polygon points="121,24 98,60 144,60" fill="var(--animal-leaf)" />
+            </svg>
+            <span class="control-label">Hábitat de bosque</span>
+          `;
+        }
+        return `
+          <svg width="180" height="100" viewBox="0 0 180 100" aria-hidden="true">
+            <rect x="16" y="22" width="148" height="62" rx="18" fill="var(--warning-container)" />
+            <path d="M40 82 V38 M65 82 V38 M90 82 V38 M115 82 V38 M140 82 V38" stroke="var(--swatch-brown)" stroke-width="5" stroke-linecap="round" />
+            <rect x="30" y="34" width="120" height="8" rx="4" fill="var(--primary)" />
+          </svg>
+          <span class="control-label">Recinto del parque</span>
+        `;
+      }
+
+      if (visual.type === `trait`) {
+        if (visual.kind === `fast`) {
+          return `
+            <svg width="180" height="90" viewBox="0 0 180 90" aria-hidden="true">
+              <path d="M22 30 H120 M38 48 H152 M28 66 H112" stroke="var(--primary)" stroke-width="6" stroke-linecap="round" />
+              <polygon points="150,36 170,48 150,60" fill="var(--primary)" />
+            </svg>
+            <span class="control-label">Velocidad alta</span>
+          `;
+        }
+        if (visual.kind === `slow`) {
+          return `
+            <svg width="160" height="92" viewBox="0 0 160 92" aria-hidden="true">
+              <path d="M36 66 C36 34 114 34 114 66 Z" fill="var(--swatch-green)" />
+              <circle cx="126" cy="58" r="12" fill="var(--animal-leaf)" />
+              <rect x="44" y="66" width="14" height="12" rx="5" fill="var(--animal-leaf)" />
+              <rect x="92" y="66" width="14" height="12" rx="5" fill="var(--animal-leaf)" />
+            </svg>
+            <span class="control-label">Paso tranquilo</span>
+          `;
+        }
+        if (visual.kind === `tall`) {
+          return `
+            <svg width="140" height="110" viewBox="0 0 140 110" aria-hidden="true">
+              <rect x="48" y="20" width="22" height="78" rx="11" fill="var(--animal-amber)" />
+              <path d="M96 92 V22 M86 32 L96 20 L106 32" stroke="var(--secondary)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+            </svg>
+            <span class="control-label">Gran altura</span>
+          `;
+        }
+        return `
+          <svg width="140" height="96" viewBox="0 0 140 96" aria-hidden="true">
+            <rect x="46" y="54" width="48" height="24" rx="12" fill="var(--secondary)" />
+            <path d="M70 18 V44 M60 34 L70 46 L80 34" stroke="var(--primary)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+          </svg>
+          <span class="control-label">Altura baja / corta</span>
+        `;
+      }
+
+      if (visual.type === `body`) {
+        const partMap = {
+          head: { icon: `<circle cx="70" cy="52" r="30" fill="var(--animal-amber)" /><circle cx="58" cy="46" r="4" fill="var(--on-surface)" /><circle cx="82" cy="46" r="4" fill="var(--on-surface)" />`, cap: `Cabeza` },
+          ears: { icon: `<ellipse cx="42" cy="50" rx="20" ry="26" fill="var(--swatch-grey)" /><ellipse cx="98" cy="50" rx="20" ry="26" fill="var(--swatch-grey)" /><circle cx="70" cy="52" r="22" fill="var(--swatch-grey)" />`, cap: `Orejas` },
+          eyes: { icon: `<circle cx="50" cy="50" r="16" fill="var(--swatch-yellow)" stroke="var(--on-surface)" stroke-width="3"/><circle cx="50" cy="50" r="7" fill="var(--on-surface)"/><circle cx="90" cy="50" r="16" fill="var(--swatch-yellow)" stroke="var(--on-surface)" stroke-width="3"/><circle cx="90" cy="50" r="7" fill="var(--on-surface)"/>`, cap: `Ojos` },
+          arms: { icon: `<path d="M26 68 Q40 24 70 46 Q100 24 114 68" stroke="var(--swatch-brown)" stroke-width="14" stroke-linecap="round" fill="none"/>`, cap: `Brazos y manos` },
+          legs: { icon: `<rect x="44" y="20" width="16" height="50" rx="8" fill="var(--secondary)"/><rect x="80" y="20" width="16" height="50" rx="8" fill="var(--secondary)"/><ellipse cx="54" cy="74" rx="14" ry="8" fill="var(--primary)"/><ellipse cx="90" cy="74" rx="14" ry="8" fill="var(--primary)"/>`, cap: `Piernas y pies` },
+          tail: { icon: `<path d="M32 70 Q56 18 108 42" stroke="var(--swatch-orange)" stroke-width="14" stroke-linecap="round" fill="none"/><circle cx="110" cy="42" r="10" fill="var(--swatch-brown)"/>`, cap: `Cola` },
+          wings: { icon: `<path d="M70 64 C38 22 14 28 24 64 Z" fill="var(--swatch-blue)"/><path d="M70 64 C102 22 126 28 116 64 Z" fill="var(--primary)"/>`, cap: `Alas y plumas` },
+          scales: { icon: `<path d="M26 42 Q40 58 54 42 Q68 58 82 42 Q96 58 110 42" stroke="var(--swatch-green)" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M26 62 Q40 78 54 62 Q68 78 82 62 Q96 78 110 62" stroke="var(--tertiary)" stroke-width="6" fill="none" stroke-linecap="round"/>`, cap: `Escamas` },
+          claws: { icon: `<path d="M40 24 Q34 54 50 76 M68 20 Q64 54 78 78 M96 24 Q92 54 106 76" stroke="var(--error)" stroke-width="8" stroke-linecap="round" fill="none"/>`, cap: `Garras` }
+        };
+        const chosen = partMap[visual.part] || partMap.head;
+        return `
+          <svg width="140" height="96" viewBox="0 0 140 96" aria-hidden="true">${chosen.icon}</svg>
+          <span class="control-label">Parte del cuerpo: ${chosen.cap}</span>
+        `;
+      }
+
+      if (visual.type === `audio`) {
+        return `
+          <svg width="120" height="90" viewBox="0 0 120 90" aria-hidden="true">
+            <circle cx="60" cy="45" r="34" fill="var(--primary-container)" />
+            <polygon points="44,36 56,36 68,24 68,66 56,54 44,54" fill="var(--primary)" />
+            <path d="M76 34 Q86 45 76 56 M84 26 Q98 45 84 64" stroke="var(--secondary)" stroke-width="4" fill="none" stroke-linecap="round" />
+          </svg>
+          <span class="control-label">Escucha activa en inglés</span>
+        `;
+      }
+
+      if (visual.type === `riddle`) {
+        return `
+          <svg width="120" height="90" viewBox="0 0 120 90" aria-hidden="true">
+            <circle cx="60" cy="45" r="34" fill="var(--secondary-container)" />
+            <text x="60" y="58" text-anchor="middle" font-size="40" font-weight="900" fill="var(--secondary)">?</text>
+          </svg>
+          <span class="control-label">Adivinanza salvaje</span>
+        `;
+      }
+
+      // Animal silhouettes
+      const animalCaps = {
+        lion: { color: `var(--animal-amber)`, label: `León` },
+        snake: { color: `var(--swatch-green)`, label: `Serpiente` },
+        shark: { color: `var(--swatch-grey)`, label: `Tiburón` },
+        penguin: { color: `var(--swatch-black)`, label: `Pingüino` },
+        fish: { color: `var(--tertiary)`, label: `Pez` },
+        parrot: { color: `var(--primary)`, label: `Loro` },
+        elephant: { color: `var(--swatch-grey)`, label: `Elefante` },
+        crocodile: { color: `var(--swatch-green)`, label: `Cocodrilo` }
+      };
+      const meta = animalCaps[visual.animal] || { color: `var(--primary)`, label: `Animal salvaje` };
+      return `
+        <svg width="120" height="90" viewBox="0 0 120 90" aria-hidden="true">
+          <rect x="20" y="16" width="80" height="58" rx="24" fill="${meta.color}" opacity="0.22" />
+          <circle cx="60" cy="45" r="22" fill="${meta.color}" />
+          <circle cx="52" cy="41" r="3.5" fill="var(--swatch-white)" />
+          <circle cx="68" cy="41" r="3.5" fill="var(--swatch-white)" />
+        </svg>
+        <span class="control-label">${meta.label}</span>
+      `;
+    }
+
+    // =========================================================================
+    // 6. RENDERING & INTERACTION
+    // =========================================================================
+    function renderAll() {
+      renderStats();
+      renderStagesGrid();
+      renderQuizView();
+      renderVocabGrid();
+      updateAnimalBuilder();
+      renderAudioControls();
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function renderAudioControls() {
+      const setPressed = function (id, val) {
+        const el = document.getElementById(id);
+        if (el) el.setAttribute(`aria-pressed`, val ? `true` : `false`);
+      };
+      setPressed(`accent-uk`, appState.accent === `en-GB`);
+      setPressed(`accent-us`, appState.accent === `en-US`);
+      setPressed(`rate-normal`, appState.speechRate >= 0.9);
+      setPressed(`rate-slow`, appState.speechRate < 0.9);
+      setPressed(`auto-on`, appState.autoSpeak === true);
+      setPressed(`auto-off`, appState.autoSpeak === false);
+      setPressed(`sfx-on`, appState.sfxEnabled === true);
+      setPressed(`sfx-off`, appState.sfxEnabled === false);
+    }
+
+    function renderStats() {
+      let completedCount = 0;
+      let starsTotal = 0;
+      STAGES.forEach(function (s) {
+        const stars = appState.stageStars[String(s.id)] || 0;
+        if (stars > 0) completedCount++;
+        starsTotal += stars;
+      });
+
+      const pct = Math.round((completedCount / STAGES.length) * 100);
+      const badgeEl = document.getElementById(`global-progress-badge`);
+      if (badgeEl) badgeEl.textContent = `${completedCount} / ${STAGES.length} etapas`;
+
+      const barEl = document.getElementById(`global-progress-bar`);
+      if (barEl) barEl.setAttribute(`aria-valuenow`, String(pct));
+
+      const fillEl = document.getElementById(`global-progress-fill`);
+      if (fillEl) fillEl.style.width = `${pct}%`;
+
+      const starsEl = document.getElementById(`stat-stars`);
+      if (starsEl) starsEl.textContent = `${starsTotal} / ${STAGES.length * 3}`;
+
+      const streakEl = document.getElementById(`stat-streak`);
+      if (streakEl) streakEl.textContent = String(runtime.currentStreak);
+
+      const bestEl = document.getElementById(`stat-best-streak`);
+      if (bestEl) bestEl.textContent = `Mejor racha: ${appState.bestStreak}`;
+
+      const xpEl = document.getElementById(`stat-xp`);
+      if (xpEl) xpEl.textContent = `${appState.totalXp} XP`;
+    }
+
+    function renderStagesGrid() {
+      const container = document.getElementById(`stages-grid`);
+      if (!container) return;
+
+      container.innerHTML = STAGES.map(function (stage) {
+        const unlocked = stage.id <= appState.unlockedStage;
+        const stars = appState.stageStars[String(stage.id)] || 0;
+        const best = appState.stageBestScores[String(stage.id)] || 0;
+        const isActive = stage.id === runtime.activeStageId;
+        const isCompleted = stars > 0;
+
+        let classes = `stage-card`;
+        if (!unlocked) classes += ` is-locked`;
+        if (isActive) classes += ` is-active`;
+        if (isCompleted) classes += ` is-completed`;
+
+        let starsHtml = ``;
+        for (let s = 1; s <= 3; s++) {
+          starsHtml += s <= stars
+            ? `<span>★</span>`
+            : `<span class="star-empty">☆</span>`;
+        }
+
+        const statusBadge = !unlocked
+          ? `<span class="badge badge-locked"><i data-lucide="lock" aria-hidden="true" style="width:13px;height:13px;"></i> Bloqueada</span>`
+          : isCompleted
+            ? `<span class="badge badge-positive">Superada (${best}/8)</span>`
+            : `<span class="badge">Disponible</span>`;
+
+        const lockHint = !unlocked
+          ? `<p class="stage-sub">Consigue ${stage.passScore}/8 en la Etapa ${stage.id - 1}</p>`
+          : `<p class="stage-sub">${stage.subtitle}</p>`;
+
+        return `
+          <button type="button"
+                  class="${classes}"
+                  ${unlocked ? `` : `disabled`}
+                  onclick="selectStage(${stage.id})"
+                  aria-current="${isActive ? `step` : `false`}">
+            <div class="stage-top">
+              <span class="stage-num">${stage.id}</span>
+              ${statusBadge}
+            </div>
+            <h3 class="stage-title">${stage.title}</h3>
+            ${lockHint}
+            <div class="stars-row" aria-label="${stars} de 3 estrellas">${starsHtml}</div>
+          </button>
+        `;
+      }).join(``);
+    }
+
+    function startStage(stageId, shouldSpeak) {
+      const stage = STAGES.find(function (s) { return s.id === stageId; });
+      if (!stage) return;
+
+      runtime.activeStageId = stageId;
+      runtime.currentIndex = 0;
+      runtime.stageScore = 0;
+      runtime.answeredCurrent = false;
+      runtime.shuffledQuestions = buildRandomizedStageQuestions(stage);
+      runtime.attemptReview = [];
+
+      const qView = document.getElementById(`quiz-question-view`);
+      const sView = document.getElementById(`quiz-summary-view`);
+      if (qView) qView.classList.remove(`hidden`);
+      if (sView) sView.classList.add(`hidden`);
+
+      renderStagesGrid();
+      renderQuizView();
+
+      if (shouldSpeak && appState.autoSpeak) {
+        const firstQ = runtime.shuffledQuestions[0];
+        if (firstQ && firstQ.speechPrompt) {
+          speakEnglish(firstQ.speechPrompt);
+        }
+      }
+    }
+
+    function selectStage(stageId) {
+      if (stageId > appState.unlockedStage) return;
+      startStage(stageId, true);
+      const workspace = document.getElementById(`quiz-workspace`);
+      if (workspace) workspace.scrollIntoView({ behavior: `smooth`, block: `start` });
+    }
+
+    function renderQuizView() {
+      const stage = STAGES.find(function (s) { return s.id === runtime.activeStageId; });
+      if (!stage) return;
+
+      const badge = document.getElementById(`active-stage-badge`);
+      const title = document.getElementById(`active-stage-title`);
+      if (badge) badge.textContent = `Etapa ${stage.id} de ${STAGES.length}`;
+      if (title) title.textContent = stage.title;
+
+      const total = runtime.shuffledQuestions.length;
+      const q = runtime.shuffledQuestions[runtime.currentIndex];
+      if (!q) return;
+
+      const counterEl = document.getElementById(`question-counter-label`);
+      const liveScoreEl = document.getElementById(`stage-score-live`);
+      const progressFill = document.getElementById(`stage-progress-fill`);
+      if (counterEl) counterEl.textContent = `Pregunta ${runtime.currentIndex + 1} de ${total}`;
+      if (liveScoreEl) liveScoreEl.textContent = `Aciertos: ${runtime.stageScore}`;
+      if (progressFill) progressFill.style.width = `${((runtime.currentIndex + 1) / total) * 100}%`;
+
+      const catBadge = document.getElementById(`question-category-badge`);
+      if (catBadge) catBadge.textContent = q.category;
+
+      const visualEl = document.getElementById(`question-visual-stage`);
+      if (visualEl) visualEl.innerHTML = renderVisualSvg(q.visual);
+
+      const promptEl = document.getElementById(`question-prompt-es`);
+      if (promptEl) promptEl.textContent = q.promptEs;
+
+      const snippetWrap = document.getElementById(`english-callout`);
+      const snippetText = document.getElementById(`question-english-snippet`);
+      if (snippetWrap && snippetText) {
+        if (q.englishSnippet) {
+          snippetText.textContent = q.englishSnippet;
+          snippetWrap.classList.remove(`hidden`);
+        } else {
+          snippetWrap.classList.add(`hidden`);
+        }
+      }
+
+      const feedbackBox = document.getElementById(`feedback-box`);
+      if (feedbackBox) {
+        feedbackBox.classList.add(`hidden`);
+        feedbackBox.classList.remove(`is-correct`, `is-wrong`);
+      }
+
+      const optionsContainer = document.getElementById(`options-container`);
+      if (optionsContainer) {
+        optionsContainer.innerHTML = q.options.map(function (opt, idx) {
+          const audioBtn = opt.tts
+            ? `<button type="button" class="option-audio-btn" onclick="speakOption(${idx})" aria-label="Escuchar opción ${opt.letter} en inglés">
+                 <i data-lucide="volume-2" aria-hidden="true"></i>
+               </button>`
+            : ``;
+          return `
+            <div class="option-row">
+              <button type="button" class="option-btn" id="opt-btn-${idx}" onclick="submitAnswer(${idx})">
+                <span class="option-letter">${opt.letter}</span>
+                <span>${opt.text}</span>
+              </button>
+              ${audioBtn}
+            </div>
+          `;
+        }).join(``);
+      }
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function speakCurrentPrompt() {
+      const q = runtime.shuffledQuestions[runtime.currentIndex];
+      if (q && q.speechPrompt) speakEnglish(q.speechPrompt);
+    }
+
+    function speakOption(idx) {
+      const q = runtime.shuffledQuestions[runtime.currentIndex];
+      if (!q || !q.options[idx]) return;
+      const tts = q.options[idx].tts;
+      if (tts) speakEnglish(tts);
+    }
+
+    function speakModelSentence() {
+      const q = runtime.shuffledQuestions[runtime.currentIndex];
+      if (q && q.modelSentence) speakEnglish(q.modelSentence);
+    }
+
+    function submitAnswer(chosenIdx) {
+      if (runtime.answeredCurrent) return;
+      const q = runtime.shuffledQuestions[runtime.currentIndex];
+      if (!q || !q.options[chosenIdx]) return;
+
+      runtime.answeredCurrent = true;
+      const chosen = q.options[chosenIdx];
+      const correctOption = q.options.find(function (o) { return o.isCorrect; });
+
+      // Update option button visual states
+      q.options.forEach(function (opt, idx) {
+        const btn = document.getElementById(`opt-btn-${idx}`);
+        if (!btn) return;
+        btn.disabled = true;
+        if (opt.isCorrect) {
+          btn.classList.add(`is-correct`);
+        } else if (idx === chosenIdx && !opt.isCorrect) {
+          btn.classList.add(`is-wrong`);
+        } else {
+          btn.classList.add(`is-dimmed`);
+        }
+      });
+
+      if (chosen.isCorrect) {
+        runtime.stageScore++;
+        runtime.currentStreak++;
+        if (runtime.currentStreak > appState.bestStreak) {
+          appState.bestStreak = runtime.currentStreak;
+        }
+        appState.totalXp += 15;
+        playSfx(`correct`);
+      } else {
+        runtime.currentStreak = 0;
+        playSfx(`wrong`);
+      }
+
+      runtime.attemptReview.push({
+        promptEs: q.promptEs,
+        chosenText: `${chosen.letter}) ${chosen.text}`,
+        correctText: `${correctOption.letter}) ${correctOption.text}`,
+        modelSentence: q.modelSentence,
+        isCorrect: chosen.isCorrect
+      });
+
+      // Show immediate didactic feedback
+      const feedbackBox = document.getElementById(`feedback-box`);
+      const feedbackTitle = document.getElementById(`feedback-title`);
+      const feedbackBody = document.getElementById(`feedback-body`);
+      const nextBtn = document.getElementById(`next-question-btn`);
+
+      if (feedbackBox && feedbackTitle && feedbackBody) {
+        feedbackBox.classList.remove(`hidden`, `is-correct`, `is-wrong`);
+        feedbackBox.classList.add(chosen.isCorrect ? `is-correct` : `is-wrong`);
+        feedbackTitle.textContent = chosen.isCorrect
+          ? `¡Muy bien! Respuesta correcta (+15 XP)`
+          : `¡Casi! La respuesta correcta era ${correctOption.letter}) ${correctOption.text}`;
+        feedbackBody.textContent = q.explanation;
+      }
+
+      if (nextBtn) {
+        const isLast = runtime.currentIndex === runtime.shuffledQuestions.length - 1;
+        nextBtn.innerHTML = isLast
+          ? `<span>Ver resultado de la etapa</span><i data-lucide="award" aria-hidden="true"></i>`
+          : `<span>Siguiente pregunta</span><i data-lucide="arrow-right" aria-hidden="true"></i>`;
+      }
+
+      renderStats();
+      saveProgress();
+
+      if (appState.autoSpeak && q.modelSentence) {
+        speakEnglish(q.modelSentence);
+      }
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function goToNextQuestion() {
+      if (runtime.currentIndex < runtime.shuffledQuestions.length - 1) {
+        runtime.currentIndex++;
+        runtime.answeredCurrent = false;
+        renderQuizView();
+        const nextQ = runtime.shuffledQuestions[runtime.currentIndex];
+        if (appState.autoSpeak && nextQ && nextQ.speechPrompt) {
+          speakEnglish(nextQ.speechPrompt);
+        }
+      } else {
+        finishStage();
+      }
+    }
+
+    function finishStage() {
+      const stage = STAGES.find(function (s) { return s.id === runtime.activeStageId; });
+      if (!stage) return;
+
+      const total = runtime.shuffledQuestions.length;
+      const passed = runtime.stageScore >= stage.passScore;
+      let earnedStars = 0;
+      if (runtime.stageScore === total) earnedStars = 3;
+      else if (runtime.stageScore >= 7) earnedStars = 2;
+      else if (runtime.stageScore >= stage.passScore) earnedStars = 1;
+
+      const prevStars = appState.stageStars[String(stage.id)] || 0;
+      const prevBest = appState.stageBestScores[String(stage.id)] || 0;
+      if (earnedStars > prevStars) appState.stageStars[String(stage.id)] = earnedStars;
+      if (runtime.stageScore > prevBest) appState.stageBestScores[String(stage.id)] = runtime.stageScore;
+
+      let newlyUnlocked = false;
+      if (passed && stage.id < STAGES.length && appState.unlockedStage < stage.id + 1) {
+        appState.unlockedStage = stage.id + 1;
+        appState.totalXp += 50;
+        newlyUnlocked = true;
+        playSfx(`unlock`);
+      }
+
+      saveProgress();
+      renderStats();
+      renderStagesGrid();
+
+      const qView = document.getElementById(`quiz-question-view`);
+      const sView = document.getElementById(`quiz-summary-view`);
+      if (qView) qView.classList.add(`hidden`);
+      if (!sView) return;
+      sView.classList.remove(`hidden`);
+
+      let starsVisual = ``;
+      for (let i = 1; i <= 3; i++) {
+        starsVisual += i <= earnedStars ? `★` : `☆`;
+      }
+
+      const headline = newlyUnlocked
+        ? `¡Etapa ${stage.id} superada! Has desbloqueado la Etapa ${stage.id + 1} (+50 XP)`
+        : passed
+          ? `¡Fantástico trabajo! Has superado la Etapa ${stage.id}`
+          : `¡Sigue practicando! Necesitas al menos ${stage.passScore} de ${total} aciertos para desbloquear la siguiente etapa`;
+
+      const nextStageBtn = (passed && stage.id < STAGES.length)
+        ? `<button type="button" class="btn btn-primary" onclick="selectStage(${stage.id + 1})">
+             <span>Ir a la Etapa ${stage.id + 1}</span>
+             <i data-lucide="arrow-right" aria-hidden="true"></i>
+           </button>`
+        : ``;
+
+      const reviewHtml = runtime.attemptReview.map(function (item, i) {
+        const badge = item.isCorrect
+          ? `<span class="badge badge-positive">Correcta</span>`
+          : `<span class="badge" style="background:var(--error-container);color:var(--error);">Repasar</span>`;
+        return `
+          <div class="review-item">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-xs);">
+              <span class="control-label">Pregunta ${i + 1}</span>
+              ${badge}
+            </div>
+            <strong style="font-size:0.9rem;">${item.correctText}</strong>
+            <span class="stat-caption">${item.modelSentence}</span>
+          </div>
+        `;
+      }).join(``);
+
+      sView.innerHTML = `
+        <div class="summary-top">
+          <div>
+            <p class="kicker">Resumen de etapa</p>
+            <h3 class="section-title">${headline}</h3>
+          </div>
+          <div class="summary-score-pill">
+            <div class="stat-value stat-value-pink">${runtime.stageScore} / ${total}</div>
+            <div class="stars-row" style="justify-content:center;font-size:1.35rem;">${starsVisual}</div>
+          </div>
+        </div>
+
+        <div class="review-list">${reviewHtml}</div>
+
+        <div class="feedback-actions">
+          <button type="button" class="btn btn-secondary" onclick="startStage(${stage.id}, true)">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            <span>Reintentar etapa (nuevo orden A/B/C/D)</span>
+          </button>
+          ${nextStageBtn}
+        </div>
+      `;
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    // =========================================================================
+    // 7. SOUND DICTIONARY & ANIMAL WORKSHEET BUILDER
+    // =========================================================================
+    function filterVocab(cat, btnEl) {
+      runtime.vocabFilter = cat;
+      const btns = document.querySelectorAll(`#vocab-filters .chip`);
+      btns.forEach(function (b) { b.setAttribute(`aria-pressed`, `false`); });
+      if (btnEl) btnEl.setAttribute(`aria-pressed`, `true`);
+      renderVocabGrid();
+    }
+
+    function renderVocabGrid() {
+      const grid = document.getElementById(`vocab-grid`);
+      if (!grid) return;
+      const items = runtime.vocabFilter === `all`
+        ? VOCAB_BANK
+        : VOCAB_BANK.filter(function (v) { return v.cat === runtime.vocabFilter; });
+
+      grid.innerHTML = items.map(function (v, idx) {
+        const swatch = v.swatch
+          ? `<span class="swatch-dot" style="background:${v.swatch};" aria-hidden="true"></span>`
+          : ``;
+        const escapedAttr = v.en.replace(/"/g, `&quot;`);
+        return `
+          <button type="button" class="vocab-chip" id="vchip-${idx}" data-en="${escapedAttr}" onclick="speakVocabItem(this)">
+            <span class="vocab-en">
+              <span style="display:inline-flex;align-items:center;gap:6px;">${swatch}${v.en}</span>
+              <i data-lucide="volume-2" aria-hidden="true" style="width:16px;height:16px;flex-shrink:0;"></i>
+            </span>
+            <span class="vocab-es">${v.es}</span>
+          </button>
+        `;
+      }).join(``);
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function speakVocabItem(btn) {
+      if (!btn) return;
+      const phrase = btn.getAttribute(`data-en`);
+      if (!phrase) return;
+      const all = document.querySelectorAll(`.vocab-chip.is-speaking`);
+      all.forEach(function (el) { el.classList.remove(`is-speaking`); });
+      btn.classList.add(`is-speaking`);
+      speakEnglish(phrase, function () {
+        btn.classList.remove(`is-speaking`);
+      });
+    }
+
+    function updateAnimalBuilder() {
+      const getVal = function (id) {
+        const el = document.getElementById(id);
+        return el ? el.value : ``;
+      };
+      const animal = getVal(`build-animal`);
+      const color = getVal(`build-color`);
+      const size = getVal(`build-size`);
+      const trait = getVal(`build-trait`);
+      const habitat = getVal(`build-habitat`);
+      const body = getVal(`build-body`);
+      const can = getVal(`build-can`);
+      const cant = getVal(`build-cant`);
+
+      const enText = `My favourite wild animal is the ${animal}. It is ${color}, ${size} and ${trait}. It lives in ${habitat}. It has got ${body}. It can ${can}, but it can't ${cant}.`;
+
+      const esMap = {
+        lion: `león`, elephant: `elefante`, parrot: `loro`, shark: `tiburón`,
+        giraffe: `jirafa`, monkey: `mono`, crocodile: `cocodrilo`, turtle: `tortuga`,
+        orange: `naranja`, yellow: `amarillo`, red: `rojo`, blue: `azul`,
+        green: `verde`, brown: `marrón`, grey: `gris`, 'black and white': `negro y blanco`,
+        big: `grande`, medium: `mediano`, small: `pequeño`,
+        fast: `rápido`, slow: `lento`, tall: `alto`, short: `bajo`,
+        'the jungle': `la selva`, 'the forest': `el bosque`, 'the ocean': `el océano`, 'a zoo': `un zoológico`,
+        'a long tail and sharp claws': `una cola larga y garras afiladas`,
+        'a big head and big ears': `una cabeza grande y orejas grandes`,
+        'wings and colourful feathers': `alas y plumas de colores`,
+        'green scales and small eyes': `escamas verdes y ojos pequeños`,
+        'long arms, legs, hands and feet': `brazos largos, piernas, manos y pies`,
+        run: `correr`, swim: `nadar`, fly: `volar`, climb: `trepar`, jump: `saltar`, 'run fast': `correr rápido`
+      };
+
+      const tr = function (k) { return esMap[k] || k; };
+      const esText = `Mi animal salvaje favorito es el ${tr(animal)}. Es ${tr(color)}, ${tr(size)} y ${tr(trait)}. Vive en ${tr(habitat)}. Tiene ${tr(body)}. Puede ${tr(can)}, pero no puede ${tr(cant)}.`;
+
+      const enEl = document.getElementById(`builder-en-text`);
+      const esEl = document.getElementById(`builder-es-text`);
+      if (enEl) enEl.textContent = enText;
+      if (esEl) esEl.textContent = esText;
+    }
+
+    function speakBuilderCard() {
+      const enEl = document.getElementById(`builder-en-text`);
+      if (enEl && enEl.textContent) {
+        speakEnglish(enEl.textContent);
+      }
+    }
+
+    // =========================================================================
+    // 8. PREFERENCES & RESET HANDLERS
+    // =========================================================================
+    function setAccent(locale) {
+      appState.accent = locale;
+      renderAudioControls();
+      updateVoiceStatus();
+      saveProgress();
+      speakEnglish(`My favourite wild animal`);
+    }
+
+    function setSpeechRate(rate) {
+      appState.speechRate = rate;
+      renderAudioControls();
+      saveProgress();
+    }
+
+    function setAutoSpeak(enabled) {
+      appState.autoSpeak = enabled;
+      renderAudioControls();
+      saveProgress();
+    }
+
+    function setSfx(enabled) {
+      appState.sfxEnabled = enabled;
+      renderAudioControls();
+      saveProgress();
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Pulsa otra vez para confirmar`;
+        setTimeout(function () {
+          if (btn && btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Reiniciar progreso`;
+          }
+        }, 4000);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reiniciar progreso`;
+
+      appState.unlockedStage = 1;
+      appState.stageStars = {};
+      appState.stageBestScores = {};
+      appState.totalXp = 0;
+      appState.bestStreak = 0;
+      runtime.currentStreak = 0;
+
+      saveProgress();
+      startStage(1, false);
+      renderAll();
+    }
+
+    // =========================================================================
+    // 9. GEMINI NOTEBOOK SHIM PERSISTENCE & INIT
+    // =========================================================================
+    async function saveProgress() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          // Ignore persistence errors
+        }
+      }
+    }
+
+    async function initApp() {
+      if (`speechSynthesis` in window) {
+        refreshVoices();
+        window.speechSynthesis.onvoiceschanged = refreshVoices;
+      } else {
+        updateVoiceStatus();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (typeof saved.unlockedStage === `number`) appState.unlockedStage = Math.max(1, Math.min(STAGES.length, saved.unlockedStage));
+            if (saved.stageStars && typeof saved.stageStars === `object`) appState.stageStars = saved.stageStars;
+            if (saved.stageBestScores && typeof saved.stageBestScores === `object`) appState.stageBestScores = saved.stageBestScores;
+            if (typeof saved.totalXp === `number`) appState.totalXp = saved.totalXp;
+            if (typeof saved.bestStreak === `number`) appState.bestStreak = saved.bestStreak;
+            if (saved.accent === `en-GB` || saved.accent === `en-US`) appState.accent = saved.accent;
+            if (typeof saved.speechRate === `number`) appState.speechRate = saved.speechRate;
+            if (typeof saved.autoSpeak === `boolean`) appState.autoSpeak = saved.autoSpeak;
+            if (typeof saved.sfxEnabled === `boolean`) appState.sfxEnabled = saved.sfxEnabled;
+          }
+        } catch (e) {
+          // Proceed with defaults
+        }
+      }
+
+      startStage(appState.unlockedStage, false);
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
